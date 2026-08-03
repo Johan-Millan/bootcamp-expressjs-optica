@@ -1,0 +1,25 @@
+{
+  "totalItems": 4,
+  "activeItems": 2,
+  "inactiveItems": 2,
+  "averagePrice": 480000,
+  "mostExpensive": {
+    "id": 7,
+    "name": "Gucci GG0010O",
+    "category": "Monofocal",
+    "price": 980000,
+    "stock": 1,
+    "active": true,
+    "requiresPrescription": false
+  },
+  "cheapest": {
+    "id": 4,
+    "name": "Essilor Crizal",
+    "category": "Monofocal",
+    "price": 280000,
+    "stock": 0,
+    "active": false,
+    "requiresPrescription": true
+  },
+  "filteredByCategory": "Monofocal"
+}

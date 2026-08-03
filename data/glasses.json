@@ -1,0 +1,12 @@
+[
+  { "id": 1, "name": "Ray-Ban Aviator RB3025", "category": "Monofocal", "price": 350000, "stock": 12, "active": true, "requiresPrescription": true },
+  { "id": 2, "name": "Oakley Holbrook", "category": "Bifocal", "price": 420000, "stock": 8, "active": true, "requiresPrescription": true },
+  { "id": 3, "name": "Vulk Progresivo Transitions", "category": "Progresivo", "price": 610000, "stock": 3, "active": true, "requiresPrescription": true },
+  { "id": 4, "name": "Essilor Crizal", "category": "Monofocal", "price": 280000, "stock": 0, "active": false, "requiresPrescription": true },
+  { "id": 5, "name": "Zeiss Individual", "category": "Progresivo", "price": 720000, "stock": 5, "active": true, "requiresPrescription": true },
+  { "id": 6, "name": "Persol PO3007V", "category": "Bifocal", "price": 390000, "stock": 2, "active": true, "requiresPrescription": true },
+  { "id": 7, "name": "Gucci GG0010O", "category": "Monofocal", "price": 980000, "stock": 1, "active": true, "requiresPrescription": false },
+  { "id": 8, "name": "Acuvue Oasys", "category": "Contacto", "price": 150000, "stock": 20, "active": true, "requiresPrescription": true },
+  { "id": 9, "name": "Biofinity Mensual", "category": "Contacto", "price": 130000, "stock": 15, "active": true, "requiresPrescription": true },
+  { "id": 10, "name": "Ray-Ban Wayfarer", "category": "Monofocal", "price": 310000, "stock": 0, "active": false, "requiresPrescription": false }
+]
