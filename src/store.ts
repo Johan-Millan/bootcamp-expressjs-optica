@@ -1,4 +1,4 @@
-import { Glasses, CreateGlassesDto } from './types.js';
+import { Glasses, CreateGlassesDto, UpdateGlassesDto } from './types.js';
 
 let items: Glasses[] = [
   { id: 1, name: 'Ray-Ban Aviator RB3025', brand: 'Ray-Ban', category: 'Monofocal', price: 350000, stock: 12 },
@@ -22,10 +22,10 @@ export function create(data: CreateGlassesDto): Glasses {
   return newItem;
 }
 
-export function update(id: number, data: CreateGlassesDto): Glasses | undefined {
+export function update(id: number, data: UpdateGlassesDto): Glasses | undefined {
   const index = items.findIndex((item) => item.id === id);
   if (index === -1) return undefined;
-  items[index] = { id, ...data };
+  items[index] = { ...items[index], ...data };
   return items[index];
 }
 

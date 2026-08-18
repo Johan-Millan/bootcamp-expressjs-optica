@@ -17,12 +17,18 @@ app.use((req: Request, res: Response, next: NextFunction) => {
 app.use('/api/v1/glasses', glassesRoutes);
 
 app.use((req: Request, res: Response) => {
-  res.status(404).json({ error: `Ruta ${req.originalUrl} no encontrada` });
+  res.status(404).json({
+    error: "ROUTE_NOT_FOUND",
+    message: `Ruta ${req.originalUrl} no encontrada`,
+  });
 });
 
 app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
   console.error(err.stack);
-  res.status(500).json({ error: 'Error interno del servidor' });
+  res.status(500).json({
+    error: "INTERNAL_ERROR",
+    message: "Error interno del servidor",
+  });
 });
 
 export default app;
