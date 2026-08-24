@@ -1,4 +1,5 @@
-import { Glasses, CreateGlassesDto, UpdateGlassesDto } from './types.js';
+import { Glasses } from './types.js';
+import { CreateGlassesDto, UpdateGlassesDto } from './schemas/glasses.schema.js';
 
 let items: Glasses[] = [
   { id: 1, name: 'Ray-Ban Aviator RB3025', brand: 'Ray-Ban', category: 'Monofocal', price: 350000, stock: 12 },

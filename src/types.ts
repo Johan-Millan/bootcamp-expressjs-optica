@@ -1,11 +1,16 @@
+export type GlassesCategory = 'Monofocal' | 'Bifocal' | 'Progresivo' | 'Contacto';
+
 export interface Glasses {
   id: number;
   name: string;
   brand: string;
-  category: string;
+  category: GlassesCategory;
   price: number;
   stock: number;
 }
 
-export type CreateGlassesDto = Omit<Glasses, 'id'>;
-export type UpdateGlassesDto = Partial<Omit<Glasses, 'id'>>;
+export interface ErrorResponse {
+  error: string;
+  message: string;
+  issues?: unknown;
+}
