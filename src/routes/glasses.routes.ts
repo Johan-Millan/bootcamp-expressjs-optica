@@ -1,18 +1,11 @@
 import { Router } from 'express';
-import {
-  getAllGlasses,
-  getGlassById,
-  createGlass,
-  updateGlass,
-  deleteGlass,
-} from '../controllers/glasses.controller.js';
+import { glassesController } from '../controllers/glasses.controller';
 
 const router = Router();
-
-router.get('/', getAllGlasses);
-router.get('/:id', getGlassById);
-router.post('/', createGlass);
-router.put('/:id', updateGlass);
-router.delete('/:id', deleteGlass);
+router.get('/', glassesController.list);
+router.get('/:id', glassesController.getById);
+router.post('/', glassesController.create);
+router.put('/:id', glassesController.update);
+router.delete('/:id', glassesController.remove);
 
 export default router;

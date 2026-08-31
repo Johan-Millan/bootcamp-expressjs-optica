@@ -1,7 +1,7 @@
 {
   "name": "bootcamp-expressjs-optica",
   "version": "1.0.0",
-  "description": "API de Óptica - Semana 04 (Validación, Errores y Logging)",
+  "description": "API de Óptica - Semana 05 (PostgreSQL + Prisma ORM)",
   "main": "index.js",
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -12,6 +12,10 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
+  "type": "module",
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
@@ -19,17 +23,18 @@
       "onFail": "download"
     }
   },
-  "type": "module",
   "dependencies": {
+    "@prisma/client": "^6.19.3",
     "express": "5.2.1",
-    "zod": "^3.23.8",
+    "morgan": "^1.10.0",
     "winston": "^3.13.0",
-    "morgan": "^1.10.0"
+    "zod": "^3.23.8"
   },
   "devDependencies": {
     "@types/express": "5.0.6",
     "@types/morgan": "^1.9.9",
     "@types/node": "26.2.0",
+    "prisma": "^6.19.3",
     "tsx": "4.23.11",
     "typescript": "^5.5.2"
   }

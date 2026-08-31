@@ -1,71 +1,135 @@
-# API de Óptica — Semana 04 (bc-expressjs)
+# API Óptica — Semana 05: PostgreSQL + Prisma ORM
 
-Continuación del proyecto de la semana 3. Se agrega validación con Zod, manejo estructurado de errores con `AppError` y logging profesional con Winston + Morgan, sobre la misma API de `Glasses`.
+## Descripción del dominio
 
-## Mi dominio: Óptica
+API REST para la gestión de una **óptica**. El recurso principal es `Glasses`
+(lentes/monturas), relacionado 1:N con `Category` (categoría del producto:
+Sol, Graduados, Deportivos, Lectura). La API migró del almacenamiento en
+memoria (semana 04) a **PostgreSQL** usando **Prisma ORM**, con migraciones
+versionadas y seed de datos idempotente.
 
-El recurso principal sigue siendo `Glasses`, con estos campos:
-- id
-- name (nombre del producto)
-- brand (marca)
-- category (`Monofocal`, `Bifocal`, `Progresivo` o `Contacto`)
-- price
-- stock
+## Diagrama de entidades
 
-## Qué cambió respecto a la semana 3
+```
+Category (1) ──────< (N) Glasses
+─────────────         ─────────────────
+id (uuid, PK)         id (uuid, PK)
+name (unique)         name
+                       brand
+                       sku (unique)
+                       price
+                       stock
+                       categoryId (FK, nullable)
+                       createdAt
+                       updatedAt
+```
 
-- **Validación con Zod** (`src/schemas/glasses.schema.ts`): `createGlassesSchema`, `updateGlassesSchema` (con `.partial()`), `idParamSchema` (`z.coerce.number().int().positive()`) y `paginationSchema`. Los controladores usan `.safeParse()` y responden `400` con `issues[]` cuando falla.
-- **Errores estructurados** (`src/errors/AppError.ts`): clase `AppError` con `statusCode` e `isOperational`. El servicio lanza `AppError(404, ...)` cuando una gafa no existe.
-- **Error handler global** (`src/middlewares/errorHandler.ts`): 4 parámetros, distingue `ZodError` → 400, `AppError` → su `statusCode`, y error genérico → 500 (stack visible solo fuera de producción).
-- **404 handler** (`src/middlewares/notFound.ts`): registrado después de las rutas, responde JSON.
-- **Logging con Winston** (`src/config/logger.ts`): nivel `http` en desarrollo / `warn` en producción, formato colorizado en dev / JSON en producción, archivo `logs/error.log` solo en producción. Morgan conectado al stream de Winston.
-- **Paginación real** en `GET /api/v1/glasses` con `page` y `limit` como query params (antes era fija).
+## Stack
 
-## Endpoints
+- Node.js + Express 5 + TypeScript
+- Prisma ORM 6.19.3 + PostgreSQL 16 (Docker)
+- Zod para validación
+- Winston + Morgan para logging
+- AppError + errorHandler centralizados (semana 04)
 
-- `GET /api/v1/glasses?page=1&limit=10` — lista paginada
-- `GET /api/v1/glasses/:id` — trae uno por id
-- `POST /api/v1/glasses` — crea uno nuevo (valida con Zod)
-- `PUT /api/v1/glasses/:id` — actualiza uno existente (campos opcionales)
-- `DELETE /api/v1/glasses/:id` — elimina uno
-
-## Cómo lo hice
-
-Los datos se siguen guardando en un array en memoria (`store.ts`). La arquitectura en capas se mantiene: rutas → controladores (thin, solo `safeParse` + `next(err)`) → servicios (lógica de negocio y `AppError`) → repositorio → store.
-
-## Correrlo
+## Instalación y ejecución
 
 ```bash
+# 1. Levantar PostgreSQL
+docker compose up -d
+
+# 2. Instalar dependencias
 pnpm install
+
+# 3. Variables de entorno
+cp .env.example .env
+
+# 4. Migración
+pnpm exec prisma migrate dev --name init
+
+# 5. Seed
+pnpm exec prisma db seed
+
+# 6. Servidor de desarrollo
 pnpm dev
 ```
 
-### Ejemplos de request
+Servidor disponible en `http://localhost:3000`.
 
-**Crear gafa (POST /api/v1/glasses)**
+## Endpoints
+
+Base: `/api/v1/glasses`
+
+| Método | Ruta | Descripción | Status |
+|---|---|---|---|
+| GET | `/api/v1/glasses` | Listado paginado (`?page=1&limit=10`) | 200 |
+| GET | `/api/v1/glasses/:id` | Detalle con categoría incluida | 200 / 404 |
+| POST | `/api/v1/glasses` | Crear (validado con Zod) | 201 / 400 / 409 |
+| PUT | `/api/v1/glasses/:id` | Actualizar | 200 / 404 |
+| DELETE | `/api/v1/glasses/:id` | Eliminar | 204 / 404 |
+
+### Ejemplo — GET /api/v1/glasses
+
 ```json
 {
-  "name": "Vulk Monofocal Blue Light",
-  "brand": "Vulk",
-  "category": "Monofocal",
-  "price": 180000,
-  "stock": 15
+  "data": [
+    {
+      "id": "850cb506-02c8-4243-b3a7-10588d75f676",
+      "name": "Ray Aviator Classic",
+      "brand": "Ray-Ban",
+      "sku": "RB-AV-001",
+      "price": 189.99,
+      "stock": 15,
+      "categoryId": "254aabae-030f-4476-a112-d2ea01300f4d",
+      "category": { "id": "254aabae-030f-4476-a112-d2ea01300f4d", "name": "Sol" }
+    }
+  ],
+  "total": 5,
+  "page": 1,
+  "limit": 10
 }
 ```
 
-**Body inválido** (sin `name`, `brand`, `category`, `price`) → `400` con `issues[]` detallando cada campo.
+### Ejemplo — POST /api/v1/glasses
 
-**GET /api/v1/glasses/abc** → `400` (`INVALID_ID`).
+Request:
+```json
+{
+  "name": "Test Frame",
+  "brand": "TestBrand",
+  "sku": "TB-TEST-001",
+  "price": 99.99,
+  "stock": 5
+}
+```
 
-**GET /api/v1/glasses/999** → `404` (`GLASS_NOT_FOUND`).
+Response (201):
+```json
+{
+  "id": "generated-uuid",
+  "name": "Test Frame",
+  "brand": "TestBrand",
+  "sku": "TB-TEST-001",
+  "price": 99.99,
+  "stock": 5,
+  "categoryId": null
+}
+```
 
-**GET /ruta-que-no-existe** → `404` JSON (`ROUTE_NOT_FOUND`), no HTML.
+### Errores manejados
 
-## Evidencias
+| Código Prisma | HTTP | Caso |
+|---|---|---|
+| P2025 | 404 | Registro no encontrado en `update`/`delete` |
+| P2002 | 409 | Violación de constraint único (`sku` duplicado) |
 
-En la carpeta `evidencias/` van las capturas de Postman/Thunder Client de:
-1. POST con body inválido → 400 con issues[]
-2. GET /:id con id no numérico → 400
-3. GET /:id con id inexistente → 404
-4. GET /ruta-inexistente → 404 JSON
-5. Logs en consola visibles
+Todos los errores pasan por el `errorHandler` centralizado (semana 04).
+
+## Logs del seed
+
+```
+Environment variables loaded from .env
+Running seed command `tsx prisma/seed.ts` ...
+Seed completado: 4 categorías, 5 glasses.
+The seed command has been executed.
+```

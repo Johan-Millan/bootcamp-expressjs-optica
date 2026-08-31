@@ -1,6 +1,6 @@
 import express from 'express';
 import { morganMiddleware } from './config/logger.js';
-import glassesRoutes from './routes/glasses.routes.js';
+import glassesRoutes from './routes/glasses.routes';
 import { notFound } from './middlewares/notFound.js';
 import { errorHandler } from './middlewares/errorHandler.js';
 
