@@ -1,6 +1,11 @@
 import type { Request, Response, NextFunction } from 'express';
+
 import { categoryService } from '../services/category.service.js';
-import { createCategorySchema, updateCategorySchema } from '../schemas/category.schema.js';
+
+import {
+  createCategorySchema,
+  updateCategorySchema,
+} from '../schemas/category.schema.js';
 
 export const categoryController = {
   async getAll(_req: Request, res: Response, next: NextFunction) {
@@ -14,7 +19,7 @@ export const categoryController = {
 
   async getById(req: Request, res: Response, next: NextFunction) {
     try {
-      const category = await categoryService.getById(req.params.id);
+      const category = await categoryService.getById(req.params.id as string);
       res.json(category);
     } catch (err) {
       next(err);
@@ -34,7 +39,10 @@ export const categoryController = {
   async update(req: Request, res: Response, next: NextFunction) {
     try {
       const data = updateCategorySchema.parse(req.body);
-      const category = await categoryService.update(req.params.id, data);
+      const category = await categoryService.update(
+        req.params.id as string,
+        data
+      );
       res.json(category);
     } catch (err) {
       next(err);
@@ -43,7 +51,7 @@ export const categoryController = {
 
   async delete(req: Request, res: Response, next: NextFunction) {
     try {
-      await categoryService.delete(req.params.id);
+      await categoryService.delete(req.params.id as string);
       res.status(204).send();
     } catch (err) {
       next(err);
