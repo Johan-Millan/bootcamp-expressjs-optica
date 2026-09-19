@@ -1,0 +1,22 @@
+[2026-09-19T04:54:24.850Z] ERROR: Error en seed: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+[2026-09-19T04:57:41.235Z] INFO: Seed completado: admin@optica.com / Admin1234, user@optica.com / User1234
+[2026-09-19T04:58:08.665Z] INFO: Conectado a MongoDB
+[2026-09-19T04:58:08.694Z] INFO: Servidor corriendo en http://localhost:3000
+[2026-09-19T04:58:18.949Z] ERROR: GET / -> 500: Cannot set property query of #<IncomingMessage> which has only a getter
+[2026-09-19T04:58:19.071Z] ERROR: TypeError: Cannot set property query of #<IncomingMessage> which has only a getter
+    at C:\Users\HOME\Documents\week08-optica\node_modules\.pnpm\express-mongo-sanitize@2.2.0\node_modules\express-mongo-sanitize\index.js:113:18
+    at Array.forEach (<anonymous>)
+    at C:\Users\HOME\Documents\week08-optica\node_modules\.pnpm\express-mongo-sanitize@2.2.0\node_modules\express-mongo-sanitize\index.js:110:44
+    at Layer.handleRequest (C:\Users\HOME\Documents\week08-optica\node_modules\.pnpm\router@2.2.0\node_modules\router\lib\layer.js:152:17)
+    at trimPrefix (C:\Users\HOME\Documents\week08-optica\node_modules\.pnpm\router@2.2.0\node_modules\router\index.js:342:13)
+    at C:\Users\HOME\Documents\week08-optica\node_modules\.pnpm\router@2.2.0\node_modules\router\index.js:297:9
+    at processParams (C:\Users\HOME\Documents\week08-optica\node_modules\.pnpm\router@2.2.0\node_modules\router\index.js:582:12)
+    at next (C:\Users\HOME\Documents\week08-optica\node_modules\.pnpm\router@2.2.0\node_modules\router\index.js:291:5)
+    at read (C:\Users\HOME\Documents\week08-optica\node_modules\.pnpm\body-parser@2.3.0\node_modules\body-parser\lib\read.js:53:5)
+    at jsonParser (C:\Users\HOME\Documents\week08-optica\node_modules\.pnpm\body-parser@2.3.0\node_modules\body-parser\lib\types\json.js:60:5)
+[2026-09-19T05:01:40.177Z] INFO: Conectado a MongoDB
+[2026-09-19T05:01:40.203Z] INFO: Servidor corriendo en http://localhost:3000
+[2026-09-19T05:02:30.112Z] INFO: Conectado a MongoDB
+[2026-09-19T05:02:30.137Z] INFO: Servidor corriendo en http://localhost:3000
+[2026-09-19T05:02:35.198Z] INFO: ::1 - - [19/Sep/2026:05:02:35 +0000] "GET / HTTP/1.1" 404 52 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.137.0 Chrome/148.0.7778.280 Electron/42.10.0 Safari/537.36"
+[2026-09-19T05:02:57.236Z] INFO: ::1 - - [19/Sep/2026:05:02:57 +0000] "GET /api/v1/public/health HTTP/1.1" 200 71 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.137.0 Chrome/148.0.7778.280 Electron/42.10.0 Safari/537.36"
